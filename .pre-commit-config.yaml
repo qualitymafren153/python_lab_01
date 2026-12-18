@@ -1,26 +1,62 @@
 repos:
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.18.1
+  - repo: local
     hooks:
-      - id: mypy
-        args: [--show-error-codes, --pretty]
-        additional_dependencies:
-          - types-requests
-          - types-PyYAML
-
-
-
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.0
-    hooks:
+      - id: mypy-lab_01
+        name: mypy lab_01
+        entry: uv run --directory lab_01 --locked --no-editable mypy src tests
+        language: system
+        pass_filenames: false
+        files: ^lab_01/
+      - id: mypy-lab_02
+        name: mypy lab_02
+        entry: uv run --directory lab_02 --locked --no-editable mypy src tests benchmarks
+        language: system
+        pass_filenames: false
+        files: ^lab_02/
+      - id: mypy-lab03
+        name: mypy lab03
+        entry: uv run --directory lab03 --locked --no-editable mypy src tests
+        language: system
+        pass_filenames: false
+        files: ^lab03/
+      - id: mypy-lab04
+        name: mypy lab04
+        entry: uv run --directory lab04 --locked --no-editable mypy src tests
+        language: system
+        pass_filenames: false
+        files: ^lab04/
       - id: ruff-check
-
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
-    hooks:
+        name: ruff-check
+        entry: uv run --project lab04 --locked --no-editable ruff check
+        language: system
+        types: [python]
       - id: check-yaml
+        name: check-yaml
+        entry: uv run --project lab04 --locked --no-editable check-yaml
+        language: system
+        types: [yaml]
       - id: check-toml
+        name: check-toml
+        entry: uv run --project lab04 --locked --no-editable check-toml
+        language: system
+        types: [toml]
       - id: check-json
+        name: check-json
+        entry: uv run --project lab04 --locked --no-editable check-json
+        language: system
+        types: [json]
       - id: end-of-file-fixer
+        name: end-of-file-fixer
+        entry: uv run --project lab04 --locked --no-editable end-of-file-fixer
+        language: system
+        types: [text]
       - id: trailing-whitespace
+        name: trailing-whitespace
+        entry: uv run --project lab04 --locked --no-editable trailing-whitespace-fixer
+        language: system
+        types: [text]
       - id: check-added-large-files
+        name: check-added-large-files
+        entry: uv run --project lab04 --locked --no-editable check-added-large-files --enforce-all
+        language: system
+        types: [file]
